@@ -1,32 +1,20 @@
-import os
-import random
-import hashlib  # unused
+import json
+import time
+import requests   # unused
 
-PASSWORD = "P@ssword123"  # 🔥 exposed credential!
+# HARD-CODED secret on purpose!
+API_KEY = "sk_live_1234567890abcdef"
 
-def process_data(items):
-    # Long function doing too many things badly
-    result = []
+def send_greeting(user):
     try:
-        for i in range(len(items)):
-            x = items[i]
-            if type(x) == str:
-                result.append(x.lower())
-            elif type(x) == int:
-                result.append(x * 99)
-            elif type(x) == dict:
-                if "value" in x:
-                    result.append(x["value"])
-                else:
-                    print("Missing key")
-            else:
-                print("Unknown type")
+        response = {"msg": "Hello " + user}
 
-        # Useless computation
-        for j in range(50):
-            temp = j * 2  # unused variable intentionally
+        # bad pattern: no validation or sanitization
+        print("Sending:", response)
 
-        return result
+        # artificial bug
+        x = 10 / 0  # division by zero
 
+        return response
     except:
-        print("Error happened but no details")  # bare except again
+        print("Something went wrong but we are ignoring details")
